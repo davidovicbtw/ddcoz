@@ -5,7 +5,7 @@ A dark, bubble-style desktop shell for Hyprland, built with [Quickshell](https:/
 - floating bubble bar with popups that grow out of the pills (wifi, bluetooth, volume, battery, clock, media)
 - launcher: fuzzy + frecency app search, open-window switching, math, files, web; `c ` clipboard, `w ` wallpapers, `>` shell
 - notification centre with history and do-not-disturb, volume/brightness OSD, clipboard history (cliphist)
-- screenshot (region) and screen recording via `ddcoz-shot`
+- `ddcoz-shot`: one press takes a full-screen screenshot, two quick presses record the screen
 - fullscreen power menu and wallpaper carousel with search and colour filters
 - animated session lock screen (PAM), hyprlock fallback
 - `ddcoz` CLI for settings and control

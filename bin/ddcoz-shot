@@ -1,5 +1,5 @@
 #!/bin/sh
-# One press: region screenshot (select with the mouse). Two quick presses: start screen recording.
+# One press: full-screen screenshot of the focused monitor. Two quick presses: start screen recording.
 # Press again while recording to stop.
 RT="${XDG_RUNTIME_DIR:-/tmp}"
 PEND="$RT/ddcoz-shot.pending"
@@ -7,8 +7,8 @@ DBL="$RT/ddcoz-shot.double"
 SHOTS="$HOME/Pictures/Screenshots"
 RECS="$HOME/Videos/Recordings"
 
-if pgrep -x gpu-screen-recorder >/dev/null; then
-    pkill -SIGINT -x gpu-screen-recorder
+if pgrep -x gpu-screen-reco >/dev/null; then
+    pkill -SIGINT -x gpu-screen-reco
     notify-send -a ddcoz "Recording saved" "$RECS"
     exit 0
 fi
@@ -29,7 +29,6 @@ if [ -e "$DBL" ]; then
 fi
 rm -f "$PEND"
 mkdir -p "$SHOTS"
-GEO=$(slurp -d) || exit 0
-[ -n "$GEO" ] || exit 0
+MON=$(hyprctl monitors -j | python3 -c 'import sys,json; print(next(m["name"] for m in json.load(sys.stdin) if m.get("focused")))')
 F="$SHOTS/shot-$(date +%Y%m%d-%H%M%S).png"
-grim -g "$GEO" "$F" && wl-copy < "$F" && notify-send -a ddcoz "Screenshot copied" "$F"
+grim -o "$MON" "$F" && wl-copy < "$F" && notify-send -a ddcoz "Screenshot copied" "$F"
